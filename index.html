@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevCraft by Maithri – Digital Services</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg1: #0f0c29;
+      --bg2: #302b63;
+      --bg3: #24243e;
+      --glass: rgba(255,255,255,0.07);
+      --glass-border: rgba(255,255,255,0.15);
+      --glass-hover: rgba(255,255,255,0.13);
+      --text: #f0f0f0;
+      --muted: rgba(255,255,255,0.6);
+      --c1: #ff6b6b;
+      --c2: #feca57;
+      --c3: #48dbfb;
+      --c4: #ff9ff3;
+      --c5: #54a0ff;
+      --c6: #1dd1a1;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── BACKGROUND BLOBS ── */
+    .blobs {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .35;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .blob:nth-child(1) { width:500px; height:500px; background:#ff6b6b; top:-100px; left:-150px; animation-duration:20s; }
+    .blob:nth-child(2) { width:400px; height:400px; background:#48dbfb; bottom:-80px; right:-100px; animation-duration:16s; animation-delay:-6s; }
+    .blob:nth-child(3) { width:350px; height:350px; background:#feca57; top:40%; left:40%; animation-duration:22s; animation-delay:-3s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.08); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(15,12,41,.55);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-logo {
+      font-size: 1.3rem; font-weight: 700;
+      background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 2em;
+      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.08);
+      font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(90deg, #ff6b6b 0%, #feca57 40%, #48dbfb 80%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .hero p {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: clamp(.95rem, 2vw, 1.15rem);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+    .btn {
+      padding: 13px 30px;
+      border-radius: 50px;
+      font-size: .95rem; font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s, box-shadow .2s, filter .2s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      color: #1a1a2e;
+      box-shadow: 0 4px 20px rgba(255,107,107,.4);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 32px rgba(255,107,107,.55); }
+
+    .btn-outline {
+      background: var(--glass);
+      color: var(--text);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+    .btn-outline:hover { background: var(--glass-hover); }
+
+    /* ── SECTION SHARED ── */
+    section {
+      position: relative; z-index: 1;
+      padding: 100px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: .78rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: .975rem;
+      max-width: 520px;
+      margin: 0 auto 56px;
+      line-height: 1.7;
+    }
+
+    /* ── SERVICES GRID ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      backdrop-filter: blur(20px);
+      transition: transform .3s, box-shadow .3s, background .3s, border-color .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255,255,255,.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      background: var(--glass-hover);
+      border-color: rgba(255,255,255,.28);
+      box-shadow: 0 20px 60px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.1);
+    }
+
+    .service-card:hover .icon-wrap { transform: scale(1.15) rotate(-4deg); }
+
+    .icon-wrap {
+      width: 58px; height: 58px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 20px;
+      transition: transform .3s;
+    }
+
+    .ic1 { background: rgba(255,107,107,.2);  box-shadow: 0 0 20px rgba(255,107,107,.3); }
+    .ic2 { background: rgba(254,202,87,.2);   box-shadow: 0 0 20px rgba(254,202,87,.3);  }
+    .ic3 { background: rgba(72,219,251,.2);   box-shadow: 0 0 20px rgba(72,219,251,.3);  }
+    .ic4 { background: rgba(255,159,243,.2);  box-shadow: 0 0 20px rgba(255,159,243,.3); }
+    .ic5 { background: rgba(84,160,255,.2);   box-shadow: 0 0 20px rgba(84,160,255,.3);  }
+    .ic6 { background: rgba(29,209,161,.2);   box-shadow: 0 0 20px rgba(29,209,161,.3);  }
+
+    .service-card h3 {
+      font-size: 1.1rem; font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 2em;
+      font-size: .75rem; font-weight: 600;
+    }
+
+    .t1 { background: rgba(255,107,107,.15); color: #ff6b6b; border: 1px solid rgba(255,107,107,.3); }
+    .t2 { background: rgba(254,202,87,.15);  color: #feca57; border: 1px solid rgba(254,202,87,.3);  }
+    .t3 { background: rgba(72,219,251,.15);  color: #48dbfb; border: 1px solid rgba(72,219,251,.3);  }
+    .t4 { background: rgba(255,159,243,.15); color: #ff9ff3; border: 1px solid rgba(255,159,243,.3); }
+    .t5 { background: rgba(84,160,255,.15);  color: #54a0ff; border: 1px solid rgba(84,160,255,.3);  }
+    .t6 { background: rgba(29,209,161,.15);  color: #1dd1a1; border: 1px solid rgba(29,209,161,.3);  }
+
+    /* ── PLATFORMS ── */
+    #platforms { max-width: 700px; }
+
+    .platforms-row {
+      display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;
+      margin-top: 8px;
+    }
+
+    .platform-card {
+      flex: 1; min-width: 240px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      backdrop-filter: blur(20px);
+      transition: transform .3s, box-shadow .3s;
+      text-decoration: none; color: var(--text);
+    }
+
+    .platform-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,.4);
+    }
+
+    .platform-icon { font-size: 3rem; margin-bottom: 14px; }
+
+    .platform-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+    .platform-card p  { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+
+    .fiverr-card  { border-color: rgba(29,209,161,.3); }
+    .fiverr-card:hover  { box-shadow: 0 16px 48px rgba(29,209,161,.25); border-color: rgba(29,209,161,.6); }
+    .upwork-card  { border-color: rgba(84,160,255,.3); }
+    .upwork-card:hover  { box-shadow: 0 16px 48px rgba(84,160,255,.25); border-color: rgba(84,160,255,.6); }
+
+    /* ── WHY ME ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .why-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+      transition: transform .25s, background .25s;
+    }
+
+    .why-card:hover { transform: translateY(-4px); background: var(--glass-hover); }
+
+    .why-card .num {
+      font-size: 2rem; font-weight: 800;
+      background: linear-gradient(90deg, #ff6b6b, #feca57);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .why-card p { color: var(--muted); font-size: .85rem; margin-top: 6px; line-height: 1.5; }
+
+    /* ── CTA STRIP ── */
+    .cta-strip {
+      position: relative; z-index: 1;
+      margin: 0 24px 80px;
+      max-width: 1052px;
+      margin-left: auto; margin-right: auto;
+      background: linear-gradient(135deg, rgba(255,107,107,.18), rgba(254,202,87,.12), rgba(72,219,251,.14));
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 24px;
+      padding: 56px 40px;
+      text-align: center;
+      backdrop-filter: blur(20px);
+    }
+
+    .cta-strip h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 700; margin-bottom: 14px; }
+    .cta-strip p  { color: var(--muted); font-size: 1rem; max-width: 500px; margin: 0 auto 32px; line-height: 1.7; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--glass-border);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    footer span { color: #ff6b6b; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      section { padding: 72px 20px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .cta-strip { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="blobs">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+  </div>
+
+  <!-- Nav -->
+  <nav>
+    <span class="nav-logo">⚡ DevCraft</span>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#platforms">Platforms</a></li>
+      <li><a href="#why">Why Me</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">✦ Available for Freelance Work</div>
+    <h1>Digital Services<br/><span class="grad">That Deliver Results</span></h1>
+    <p>Hi, I'm Maithri — a Full Stack Java Developer offering professional web, automation, and branding services for businesses and individuals.</p>
+    <div class="hero-ctas">
+      <a href="#services" class="btn btn-primary">Explore Services</a>
+      <a href="#platforms" class="btn btn-outline">Hire Me →</a>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <p class="section-label">What I offer</p>
+    <h2 class="section-title">Services</h2>
+    <p class="section-sub">From beautiful websites to smart automation — I build digital products that help you grow.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="icon-wrap ic1">🌐</div>
+        <h3>Small Business Websites</h3>
+        <p>Fast, modern, mobile-friendly websites that help local businesses get found online and convert visitors into customers.</p>
+        <span class="card-tag t1">Web Dev</span>
+      </div>
+
+      <div class="service-card">
+        <div class="icon-wrap ic2">📄</div>
+        <h3>Resume Building</h3>
+        <p>ATS-optimized, professionally crafted resumes tailored to your target roles — designed to get you past the first filter.</p>
+        <span class="card-tag t2">Career</span>
+      </div>
+
+      <div class="service-card">
+        <div class="icon-wrap ic3">💼</div>
+        <h3>LinkedIn Optimization</h3>
+        <p>Profile rewrite, keyword strategy, and headline/summary polish to dramatically increase recruiter visibility and response rates.</p>
+        <span class="card-tag t3">Branding</span>
+      </div>
+
+      <div class="service-card">
+        <div class="icon-wrap ic4">⚙️</div>
+        <h3>Automation Scripts</h3>
+        <p>Custom Python or shell scripts to automate repetitive tasks, data processing, report generation, and workflow bottlenecks.</p>
+        <span class="card-tag t4">Automation</span>
+      </div>
+
+      <div class="service-card">
+        <div class="icon-wrap ic5">🍽️</div>
+        <h3>Restaurant Websites</h3>
+        <p>Stunning static sites for restaurants with menus, gallery sections, location maps, and online reservation or order links.</p>
+        <span class="card-tag t5">Web Dev</span>
+      </div>
+
+      <div class="service-card">
+        <div class="icon-wrap ic6">🎓</div>
+        <h3>Student Portfolio Sites</h3>
+        <p>Clean, impressive portfolio websites for students and fresh graduates to showcase projects and land their first tech job.</p>
+        <span class="card-tag t6">Portfolio</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Platforms -->
+  <section id="platforms">
+    <p class="section-label">Where to find me</p>
+    <h2 class="section-title">Hire Me On</h2>
+    <p class="section-sub">Available on two of the world's leading freelance platforms. Pick what works for you.</p>
+
+    <div class="platforms-row">
+      <a href="https://www.fiverr.com" target="_blank" rel="noopener" class="platform-card fiverr-card">
+        <div class="platform-icon">🟢</div>
+        <h3>Fiverr</h3>
+        <p>Browse my service packages with fixed pricing. Perfect for quick, well-defined projects.</p>
+      </a>
+      <a href="https://www.upwork.com" target="_blank" rel="noopener" class="platform-card upwork-card">
+        <div class="platform-icon">🔵</div>
+        <h3>Upwork</h3>
+        <p>Hire me for longer engagements or custom scopes. Hourly or fixed-price contracts.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Why Me -->
+  <section id="why">
+    <p class="section-label">My edge</p>
+    <h2 class="section-title">Why Choose Me</h2>
+    <p class="section-sub">Real-world enterprise experience meets freelance agility.</p>
+
+    <div class="why-grid">
+      <div class="why-card"><div class="num">3+</div><p>Years of professional development experience</p></div>
+      <div class="why-card"><div class="num">100%</div><p>Client satisfaction focus on every project</p></div>
+      <div class="why-card"><div class="num">24h</div><p>Average response time for all enquiries</p></div>
+      <div class="why-card"><div class="num">Full</div><p>Stack expertise from backend APIs to pixel-perfect UI</p></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-strip" id="contact">
+    <h2>Ready to Build Something Great?</h2>
+    <p>Whether it's a website, a resume, or an automation script — let's turn your idea into a polished digital product.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
+      <a href="https://www.fiverr.com" target="_blank" rel="noopener" class="btn btn-primary">Get Started on Fiverr</a>
+      <a href="https://www.upwork.com" target="_blank" rel="noopener" class="btn btn-outline">Message on Upwork</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 DevCraft by Maithri Panthangi — Built with <span>♥</span> &amp; code</p>
+  </footer>
+
+</body>
+</html>
