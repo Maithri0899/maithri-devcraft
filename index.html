@@ -257,41 +257,6 @@
     .t5 { background: rgba(84,160,255,.15);  color: #54a0ff; border: 1px solid rgba(84,160,255,.3);  }
     .t6 { background: rgba(29,209,161,.15);  color: #1dd1a1; border: 1px solid rgba(29,209,161,.3);  }
 
-    /* ── PLATFORMS ── */
-    #platforms { max-width: 700px; }
-
-    .platforms-row {
-      display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;
-      margin-top: 8px;
-    }
-
-    .platform-card {
-      flex: 1; min-width: 240px;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 20px;
-      padding: 36px 28px;
-      text-align: center;
-      backdrop-filter: blur(20px);
-      transition: transform .3s, box-shadow .3s;
-      text-decoration: none; color: var(--text);
-    }
-
-    .platform-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 16px 48px rgba(0,0,0,.4);
-    }
-
-    .platform-icon { font-size: 3rem; margin-bottom: 14px; }
-
-    .platform-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
-    .platform-card p  { color: var(--muted); font-size: .9rem; line-height: 1.6; }
-
-    .fiverr-card  { border-color: rgba(29,209,161,.3); }
-    .fiverr-card:hover  { box-shadow: 0 16px 48px rgba(29,209,161,.25); border-color: rgba(29,209,161,.6); }
-    .upwork-card  { border-color: rgba(84,160,255,.3); }
-    .upwork-card:hover  { box-shadow: 0 16px 48px rgba(84,160,255,.25); border-color: rgba(84,160,255,.6); }
-
     /* ── WHY ME ── */
     .why-grid {
       display: grid;
@@ -374,7 +339,6 @@
     <span class="nav-logo">⚡ DevCraft</span>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
-      <li><a href="#platforms">Platforms</a></li>
       <li><a href="#why">Why Me</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -387,7 +351,7 @@
     <p>Hi, I'm Maithri — a Full Stack Java Developer offering professional web, automation, and branding services for businesses and individuals.</p>
     <div class="hero-ctas">
       <a href="#services" class="btn btn-primary">Explore Services</a>
-      <a href="#platforms" class="btn btn-outline">Hire Me →</a>
+      <a href="#why" class="btn btn-outline">Why Me →</a>
     </div>
   </div>
 
@@ -441,26 +405,6 @@
         <span class="card-tag t6">Portfolio</span>
       </div>
 
-    </div>
-  </section>
-
-  <!-- Platforms -->
-  <section id="platforms">
-    <p class="section-label">Where to find me</p>
-    <h2 class="section-title">Hire Me On</h2>
-    <p class="section-sub">Available on two of the world's leading freelance platforms. Pick what works for you.</p>
-
-    <div class="platforms-row">
-      <a href="https://www.fiverr.com" target="_blank" rel="noopener" class="platform-card fiverr-card">
-        <div class="platform-icon">🟢</div>
-        <h3>Fiverr</h3>
-        <p>Browse my service packages with fixed pricing. Perfect for quick, well-defined projects.</p>
-      </a>
-      <a href="https://www.upwork.com" target="_blank" rel="noopener" class="platform-card upwork-card">
-        <div class="platform-icon">🔵</div>
-        <h3>Upwork</h3>
-        <p>Hire me for longer engagements or custom scopes. Hourly or fixed-price contracts.</p>
-      </a>
     </div>
   </section>
 
